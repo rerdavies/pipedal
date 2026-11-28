@@ -209,6 +209,7 @@ void PluginHost::LilvUris::Initialize(LilvWorld *pWorld)
     pipedalUI__outputPorts = lilv_new_uri(pWorld, PIPEDAL_UI__outputPorts);
     pipedalUI__text = lilv_new_uri(pWorld, PIPEDAL_UI__text);
     pipedalUI__ledColor = lilv_new_uri(pWorld, PIPEDAL_UI__ledColor);
+    pipedalUI__vuTargetRange = lilv_new_uri(pWorld, PIPEDAL_UI__vuTargetRange);
 
     pipedalUI__frequencyPlot = lilv_new_uri(pWorld, PIPEDAL_UI__frequencyPlot);
     pipedalUI__xLeft = lilv_new_uri(pWorld, PIPEDAL_UI__xLeft);
@@ -1381,6 +1382,16 @@ Lv2PortInfo::Lv2PortInfo(PluginHost *host, const LilvPlugin *plugin, const LilvP
             this->pipedal_ledColor_ = value;
         }
     }
+    AutoLilvNode port_vuTargetRange = lilv_port_get(plugin,pPort, host->lilvUris->pipedalUI__vuTargetRange);
+    if (port_vuTargetRange) 
+    {
+        if (lilv_node_is_float(port_vuTargetRange)) {
+            float value = lilv_node_as_float(port_vuTargetRange);
+            this->pipedal_vuTargetRange_ = value;
+        } else {
+            Lv2Log::warning("vuTargetRange is not of type float." ); 
+        }
+    }
 
     LilvScalePoints *pScalePoints = lilv_port_get_scale_points(plugin, pPort);
     LILV_FOREACH(scale_points, iSP, pScalePoints)
@@ -2514,6 +2525,7 @@ json_map::storage_type<Lv2PortInfo> Lv2PortInfo::jmap{
      MAP_REF(Lv2PortInfo, port_group),
      MAP_REF(Lv2PortInfo, is_bypass),
      MAP_REF(Lv2PortInfo, pipedal_ledColor),
+     MAP_REF(Lv2PortInfo, pipedal_vuTargetRange),
 
      json_map::enum_reference("units", &Lv2PortInfo::units_, get_units_enum_converter()),
      MAP_REF(Lv2PortInfo, custom_units),
@@ -2604,6 +2616,7 @@ json_map::storage_type<Lv2PluginUiPort> Lv2PluginUiPort::jmap{{
     MAP_REF(Lv2PluginUiPort, scale_points),
     MAP_REF(Lv2PluginUiPort, port_group),
     MAP_REF(Lv2PluginUiPort, pipedal_ledColor),
+    MAP_REF(Lv2PluginUiPort, pipedal_vuTargetRange),
 
     json_map::enum_reference("units", &Lv2PluginUiPort::units_, get_units_enum_converter()),
     MAP_REF(Lv2PluginUiPort, custom_units),

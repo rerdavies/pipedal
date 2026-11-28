@@ -69,6 +69,7 @@
 #define PIPEDAL_UI__width PIPEDAL_UI_PREFIX "width"
 
 #define PIPEDAL_UI__ledColor PIPEDAL_UI_PREFIX "ledColor"
+#define PIPEDAL_UI__vuTargetRange PIPEDAL_UI_PREFIX "vuTargetRange"
 
 #define PIPEDAL_UI__graphicEq PIPEDAL_UI_PREFIX "graphicEq"
 

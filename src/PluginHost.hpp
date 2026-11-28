@@ -242,6 +242,8 @@ namespace pipedal
 
         std::string pipedal_ledColor_;
 
+        std::optional<float> pipedal_vuTargetRange_;
+
     public:
         bool IsSwitch() const
         {
@@ -315,6 +317,7 @@ namespace pipedal
         LV2_PROPERTY_GETSET_SCALAR(units);
         LV2_PROPERTY_GETSET(custom_units);
         LV2_PROPERTY_GETSET(pipedal_ledColor);
+        LV2_PROPERTY_GETSET(pipedal_vuTargetRange);
 
         LV2_PROPERTY_GETSET(buffer_type);
 
@@ -603,6 +606,7 @@ namespace pipedal
               toggled_property_(pPort->toggled_property()), not_on_gui_(pPort->not_on_gui()), scale_points_(pPort->scale_points()),
               trigger_property_(pPort->trigger_property()),
               pipedal_ledColor_(pPort->pipedal_ledColor()),
+              pipedal_vuTargetRange_(pPort->pipedal_vuTargetRange()),
               comment_(pPort->comment()), units_(pPort->units()),
               custom_units_(pPort->custom_units()),
               connection_optional_(pPort->connection_optional())
@@ -657,6 +661,7 @@ namespace pipedal
         std::vector<Lv2ScalePoint> scale_points_;
         std::string port_group_;
         std::string pipedal_ledColor_;
+        std::optional<float> pipedal_vuTargetRange_;
 
         Units units_ = Units::none;
         std::string custom_units_;
@@ -694,6 +699,7 @@ namespace pipedal
         LV2_PROPERTY_GETSET(custom_units);
         LV2_PROPERTY_GETSET(connection_optional);
         LV2_PROPERTY_GETSET(pipedal_ledColor);
+        LV2_PROPERTY_GETSET(pipedal_vuTargetRange);
 
     public:
         static json_map::storage_type<Lv2PluginUiPort> jmap;
@@ -863,6 +869,7 @@ namespace pipedal
             AutoLilvNode pipedalUI__text;
 
             AutoLilvNode pipedalUI__ledColor;
+            AutoLilvNode pipedalUI__vuTargetRange;
 
             AutoLilvNode time_Position;
             AutoLilvNode time_barBeat;

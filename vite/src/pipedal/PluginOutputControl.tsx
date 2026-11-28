@@ -57,6 +57,13 @@ function getVuColor(vuColors: VuColor[], levelDb: number): string {
     return vuColors[ix].color;
 }
 
+function getVuColorsForRange(range: number): VuColor[] {
+    return [
+        { minDb: range, maxDb: 10000, color: "#FF0" },
+        { minDb: -range, maxDb: range, color: "#0C0" },
+        { minDb: -10000, maxDb: -range, color: "#FF0" },
+    ];
+}
 function makeLedGradient(color: string) {
     if (color === "green") {
         if (isDarkMode()) {
@@ -158,6 +165,7 @@ const PluginOutputControl =
             private dbVuTelltaleRef: React.RefObject<HTMLDivElement | null>;
             private dbVuTextRef: React.RefObject<HTMLDivElement | null>;
             private lampRef: React.RefObject<HTMLDivElement | null>;
+            private vuColors: VuColor[] = defaultVuColors;;
 
 
             constructor(props: PluginOutputControlProps) {
@@ -285,7 +293,7 @@ const PluginOutputControl =
 
                     if (this.dbVuTelltaleRef.current) {
                         let telltaleStyle = this.dbVuTelltaleRef.current.style;
-                        let telltaleColor = getVuColor(defaultVuColors, this.dbVuTelltale);
+                        let telltaleColor = getVuColor(this.vuColors, this.dbVuTelltale);
                         telltaleStyle.marginTop = y + "px";
                         telltaleStyle.background = telltaleColor;
                     }
@@ -473,7 +481,10 @@ const PluginOutputControl =
 
                 } else if (control.isDbVu()) {
                     item_width = undefined;
-                    let vuColors = defaultVuColors;
+                    if (control.pipedal_vuTargetRange !== null) {
+                        this.vuColors = getVuColorsForRange(control.pipedal_vuTargetRange);
+                    }
+                    let vuColors = this.vuColors;
 
                     return (
                         <div className={classes.controlFrame}
@@ -515,6 +526,14 @@ const PluginOutputControl =
                                                 width: 4, position: "absolute", marginTop: 0, height: this.VU_HEIGHT, background: "#000"
                                             }} />
                                             <div ref={this.dbVuTelltaleRef} style={{ width: 4, position: "absolute", marginTop: 100, height: 3, background: "#C00" }} />
+                                            {this.props.uiControl.pipedal_vuTargetRange !== null}
+                                            {
+                                                <div style={{
+                                                    width: 4, height: 2,
+                                                    background: "#FFF8", 
+                                                    position: "absolute", left: 0, top: Math.floor(this.dbVuMap(0))-1}} />
+                                            }
+
                                         </div>
                                     </div>
                                 </ControlTooltip>

@@ -615,7 +615,7 @@ export class UiControl implements Deserializable<UiControl> {
         this.is_program_controller = input.is_program_controller ? true : false;
         this.custom_units = input.custom_units ?? "";
         this.connection_optional = input.connection_optional ? true : false;
-
+        this.pipedal_vuTargetRange = input.pipedal_vuTargetRange ?? null;
 
         if (this.is_bypass) {
             this.not_on_gui = true;
@@ -734,6 +734,7 @@ export class UiControl implements Deserializable<UiControl> {
     connection_optional: boolean = false;
     pipedal_ledColor: string = "";
 
+    pipedal_vuTargetRange: number | null = null;
 
     // Return the value of the closest scale_point.
     clampSelectValue(value: number): number {
