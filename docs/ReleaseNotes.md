@@ -1,4 +1,20 @@
 # Release Notes
+
+## PiPedal 2.1.112-Release
+
+This release introduces two new compressor plugins, and some bug fixes for Ubuntu 26.04.
+
+Features: 
+
+- TooB OTA Compressor emulates classic OTA-based compressors such as the Dynacomp and Ross compressors, with all of their characteristic warmth and squishiness. 
+
+- TooB Digital Compressor provides a flexible and transparent digital compressor. 
+
+Bug fixes:
+- Fixed TooB Player and Toob Recorder lockups on Ubuntu 26.04.
+- Fixed various build issues on Ubuntu 26.04.
+
+
 ## PiPedal 2.0.111-Release
 
 Various bug fixes and improvements to documentation. Probable fixes for outstanding issues 
