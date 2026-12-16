@@ -1,0 +1,217 @@
+@prefix doap:  <http://usefulinc.com/ns/doap#> .
+@prefix lv2:   <http://lv2plug.in/ns/lv2core#> .
+@prefix rdf:   <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs:  <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix units: <http://lv2plug.in/ns/extensions/units#> .
+@prefix urid:    <http://lv2plug.in/ns/ext/urid#> .
+@prefix atom:   <http://lv2plug.in/ns/ext/atom#> .
+@prefix midi:  <http://lv2plug.in/ns/ext/midi#> .
+@prefix epp:     <http://lv2plug.in/ns/ext/port-props#> .
+@prefix uiext:   <http://lv2plug.in/ns/extensions/ui#> .
+@prefix idpy:  <http://harrisonconsoles.com/lv2/inlinedisplay#> .
+@prefix foaf:  <http://xmlns.com/foaf/0.1/> .
+@prefix mod:   <http://moddevices.com/ns/mod#> .
+@prefix param:   <http://lv2plug.in/ns/ext/parameters#> .
+@prefix work:  <http://lv2plug.in/ns/ext/worker#> .
+@prefix pg:      <http://lv2plug.in/ns/ext/port-groups#> .
+
+@prefix atom: <http://lv2plug.in/ns/ext/atom#> .
+@prefix patch: <http://lv2plug.in/ns/ext/patch#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix state: <http://lv2plug.in/ns/ext/state#> .
+@prefix urid: <http://lv2plug.in/ns/ext/urid#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+@prefix pipedal_ui: <http://github.com/rerdavies/pipedal/ui#> .
+
+
+<http://two-play.com/rerdavies#me>
+	a foaf:Person ;
+	foaf:name "Robin Davies" ;
+	foaf:mbox <mailto:rerdavies@gmail.com> ;
+	foaf:homepage <https://github.com/sponsors/rerdavies> .
+
+<http://two-play.com/plugins/toob-compressor>
+        a lv2:Plugin ,
+                lv2:CompressorPlugin ;
+                doap:name "TooB OTA Compressor" ,
+                "TooB OTA Compressor"@en-gb 
+                ;
+        uiext:ui <http://two-play.com/plugins/toob-compressor-ui> ;
+        doap:license <https://rerdavies.github.io/pipedal/LicenseToobAmp> ;
+        doap:maintainer <http://two-play.com/rerdavies#me> ;
+        lv2:minorVersion 0 ;
+        lv2:microVersion 87 ;
+        rdfs:comment """
+TooB OTA Compressor is a digital emulation of an OTA-based compressor, very similar to an MXR Dynacomp or Ross Compressor.
+
+The original MXR Dynacomp (and the Ross Compressor, which is, for all practical purposes, identical) has only two controls: Sensitivity and Output volume. TooB OTA Compressor adds
+extra controls that provide additional creative control.
+
+Output volume controls the overall volume of the output. The compressor, when it is engaged, settles to about -12dbU, regardless of other control settings.
+However, the picking attacks tend to overshoot by about 6dB. Therefore, the plugin generally provides output that peaks at -6dBU and sustains at about -12dBU when the Output volume is set to 0dB. It is
+functionally equivalent to the Volume control on the original MXR Dynacomp.
+
+The Sensitivity control emulates the behavior of the Sensitivity control on the MXR Dynacomp. The precise effect is complicated, but roughly, the Sensitivity control affects the depth of the
+compressor envelope. Setting Sensitivity to 1.0 provides maximum compression; setting Sensitivity to 0.0 provides little or no compression. When the Sensitivity control is set to high values
+the compression effect becomes ever so slightly "squishy". Picking transients tend to clip slightly, and the compressor "pumps" a bit (a "breathing" or "blooming" effect as volume drops after the transient attack passes, and
+gradually increases as the envelope release catches up). The effect's "squishiness" significantly contributes to the distinctive sound of the Dynacomp compressor. In certain styles (e.g. Chicken Pickin'),
+this is highly desirable. You can reduce "squishiness" by reducing Sensitivity to about 2/3 or lower.
+
+The Release control is not present on the original Dynacomp. This control emulates the effect of a popular mod to the Dynacomp circuitry that modifies the release time of the compressor envelope. The
+release time of the Dynacomp compressor envelope is unusually long for a compressor: 1500ms by default. By comparison, many non-OTA compressors use a release time that's nominally about 350ms. With extremely
+short release times and careful adjustment of settings, you can make TooB OTA Compressor work more like a limiter.
+
+The Wet/Dry control is also not present on the original MXR Dynacomp, but many successors to the MXR Dynacomp (e.g. the Dynacomp Deluxe) add a Dry/Wet control.  The main application of the Dry/Wet control is
+that it allows you to brighten up picking attacks a bit. The MXR Dynacomp cuts signals above 10kHz. Whether this is a feature or a bug is matter of opinion, although it veers more toward bug than feature.
+It certainly contributes to the distinctive sound of the Dynacomp. If you carefully mix dry input with the compressed output, you can regain some of the high frequency
+signal in picking attacks. This works because, if the Dry/Wet mix is set carefully, brighter uncompressed dry signal dominates during the attack transients, and darker compressed signal dominates while the compressor is
+sustaining the body of notes. This produces a more transparent compression effect, because sustained notes typically have much less high-frequency content anyway.
+
+The Trim control allows you to boost or cut the volume of the input signal being fed to the emulated effect circuitry. Oddly, the original Dynacomp does not provide an input trim control, presumably because you can control the input level to the effect using
+the volume knob on your guitar instead. The plugin has been tuned to replicate the behavior of a Dynacomp when audio input peaks at about -6dBU, assuming the signal is output from a guitar with humbucker pickups. If you are playing a single-coil pickup and are trying to
+replicate settings from an actual MXR Dynacomp, you might want to reduce the Trim control to -6dB to compensate for the weaker signal output from single-coil pickups. The VU meter to the right of the Trim
+control indicates the level of the signal being fed to the circuitry, relative to what the simulated circuitry expects. You can also produce interesting effects by increasing the Trim control significantly. Since the
+output level, after compression, is more or less constant regardless of how hot the input is, overdriving the effect effectively raises or lowers the knee of the compression envelope, which is
+located at about -32dBA on an original Dynacomp. If you want really deep compression, raise the Trim level; if you find that the compressor is producing noisy output at the tail of notes because the compressor isn't
+releasing when input hits the noise floor, reduce the Trim control a bit.
+
+Note that TooB effects expect signals throughout an effect chain to be gain-staged to -6dbU (peak to peak) by convention. The default settings for Trim and Output volume have been tuned with this convention in mind. If
+you prefer to gain stage to a different level, adjust the Trim and Output controls accordingly.
+""" ;
+
+        mod:brand "TooB";
+        mod:label "Compressor";
+        lv2:optionalFeature lv2:hardRTCapable;
+
+        lv2:port
+        [
+                a lv2:InputPort ,
+                lv2:ControlPort ;
+
+                lv2:index 0 ;
+                lv2:symbol "trim" ;
+                lv2:name "Trim";
+
+                lv2:default 0.0 ;
+                lv2:minimum -40.0 ;
+                lv2:maximum 40.0 ; 
+                units:unit units:db ;
+                rdfs:comment "Input volume adjustment";
+                
+        ],  
+        [
+                a lv2:OutputPort ,
+                lv2:ControlPort ;
+
+                lv2:index 1 ;
+                lv2:symbol "trimOut" ;
+                lv2:name "";
+                pipedal_ui:vuTargetRange 6.0;
+                lv2:default -20.0 ;
+                lv2:minimum -20.0 ;
+                lv2:maximum 20.0 ;    
+                units:unit units:db ;
+        ],
+        [
+                a lv2:InputPort ,
+                lv2:ControlPort ;
+
+                lv2:index 2 ;
+                lv2:symbol "sensitivity" ;
+                lv2:name "Sensitivity" ;
+
+                lv2:default 0.5 ;
+                lv2:minimum 0.0 ;
+                lv2:maximum 1.0 ; 
+                rdfs:comment "Sensitivity";
+        ],  
+        [
+                a lv2:InputPort ,
+                lv2:ControlPort ;
+
+                lv2:index 3 ;
+                lv2:symbol "release" ;
+                lv2:name "Release";
+
+                lv2:default 1500.0 ;
+                lv2:minimum 20.000 ;
+                lv2:maximum 2000.0 ; 
+                units:unit units:ms ;
+                lv2:portProperty epp:logarithmic;
+                rdfs:comment "Envelope release time.";
+                
+        ],  
+        [
+                a lv2:OutputPort ,
+                lv2:ControlPort ;
+
+                lv2:index 4 ;
+                lv2:symbol "compressorEnvelope" ;
+                lv2:name "Envelope";
+                lv2:default 0.0 ;
+                lv2:minimum 0.0 ;
+                lv2:maximum 1.0 ;    
+        ],
+        [
+                a lv2:InputPort ,
+                lv2:ControlPort ;
+
+                lv2:index 5 ;
+                lv2:symbol "dryWet" ;
+                lv2:name "Dry/Wet";
+
+                lv2:default 1.0 ;
+                lv2:minimum 0 ;
+                lv2:maximum 1 ; 
+                rdfs:comment "Dry/Wet mix.";
+                
+        ],  
+        [
+                a lv2:InputPort ,
+                lv2:ControlPort ;
+
+                lv2:index 6 ;
+                lv2:symbol "output" ;
+                lv2:name "Output";
+
+                lv2:default 0.0 ;
+                lv2:minimum -60.0 ;
+                lv2:maximum 40.0 ; 
+                units:unit units:db ;
+                lv2:scalePoint    
+                [
+                        rdfs:label "-INF" ;
+                        rdf:value -60.0
+                ];
+                rdfs:comment "Output volume adjustment";
+                
+        ],  
+        [
+                a lv2:AudioPort ,
+                        lv2:InputPort ;
+                lv2:index 7;
+                lv2:symbol "inL" ;
+                lv2:name "In"
+        ],
+        [
+                a lv2:AudioPort ,
+                        lv2:OutputPort ;
+                lv2:index 8 ;
+                lv2:symbol "outL" ;
+                lv2:name "Out"
+        ]
+        .
+
+<http://two-play.com/plugins/toob-compressor-ui> 
+    a  uiext:X11UI ;
+    lv2:binary <ToobAmpUI.so>;
+
+    lv2:extensionData uiext::idle ;
+    lv2:extensionData uiext:resize ;
+    lv2:extensionData uiext:idleInterface;
+    lv2:requiredFeature uiext:idleInterface ;
+    .
+
+
+

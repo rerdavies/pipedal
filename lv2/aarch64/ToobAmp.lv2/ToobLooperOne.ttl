@@ -77,8 +77,8 @@ myprefix:output_group
 
         doap:license <https://opensource.org/license/mit/> ;
         doap:maintainer <http://two-play.com/rerdavies#me> ;
-        lv2:minorVersion 3 ;
-        lv2:microVersion 86 ;
+        lv2:minorVersion 4 ;
+        lv2:microVersion 87 ;
 
         ui:ui <http://two-play.com/plugins/toob-looper-one-ui>;
 

@@ -1,0 +1,252 @@
+@prefix doap:  <http://usefulinc.com/ns/doap#> .
+@prefix lv2:   <http://lv2plug.in/ns/lv2core#> .
+@prefix rdf:   <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs:  <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix units: <http://lv2plug.in/ns/extensions/units#> .
+@prefix urid:    <http://lv2plug.in/ns/ext/urid#> .
+@prefix atom:   <http://lv2plug.in/ns/ext/atom#> .
+@prefix midi:  <http://lv2plug.in/ns/ext/midi#> .
+@prefix epp:     <http://lv2plug.in/ns/ext/port-props#> .
+@prefix uiext:   <http://lv2plug.in/ns/extensions/ui#> .
+@prefix idpy:  <http://harrisonconsoles.com/lv2/inlinedisplay#> .
+@prefix foaf:  <http://xmlns.com/foaf/0.1/> .
+@prefix mod:   <http://moddevices.com/ns/mod#> .
+@prefix param:   <http://lv2plug.in/ns/ext/parameters#> .
+@prefix work:  <http://lv2plug.in/ns/ext/worker#> .
+@prefix pg:      <http://lv2plug.in/ns/ext/port-groups#> .
+
+@prefix atom: <http://lv2plug.in/ns/ext/atom#> .
+@prefix patch: <http://lv2plug.in/ns/ext/patch#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix state: <http://lv2plug.in/ns/ext/state#> .
+@prefix urid: <http://lv2plug.in/ns/ext/urid#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+@prefix pipedal_ui: <http://github.com/rerdavies/pipedal/ui#> .
+
+
+<http://two-play.com/rerdavies#me>
+	a foaf:Person ;
+	foaf:name "Robin Davies" ;
+	foaf:mbox <mailto:rerdavies@gmail.com> ;
+	foaf:homepage <https://github.com/sponsors/rerdavies> .
+
+<http://two-play.com/plugins/toob-digital-compressor>
+        a lv2:Plugin ,
+                lv2:CompressorPlugin ;
+                doap:name "TooB Digital Compressor" ,
+                "TooB Digital Compressor"@en-gb 
+                ;
+        uiext:ui <http://two-play.com/plugins/toob-digital-compressor-ui> ;
+        doap:license <https://rerdavies.github.io/pipedal/LicenseToobAmp> ;
+        doap:maintainer <http://two-play.com/rerdavies#me> ;
+        lv2:minorVersion 0 ;
+        lv2:microVersion 87 ;
+        rdfs:comment """
+TooB Digital Compressor is modern digital compressor. 
+
+The Ratio control sets how much compression to apply. Higher ratios provide more, and more agressive compression. Guitar 
+compression usually uses high ratio in the 10 to 20 range. For more transparent compression of accoustic guitar or vocals, you might
+use a compression ratio of 4.0. 
+
+The Threshold control sets the level of the quitest signal that will be compressed. Input signals below the threshold value will 
+not be compressed. If you find that the compressor is raising the noise floor of the input signal into audible range, increase the value of
+the Threshold control. 
+
+The Attack control affects how quickly the envelope compressors attacks (reduces gain to bring an input signal into correct
+range). Slower attack settings produce wider picking attack segments in the output signal. 
+
+The Release control affects how quickly the compressor envelope releases (increases gain in order to bring a quiter signal into 
+correct range). 
+
+
+The Volume control affects the output level of the wet compressed signal only. 
+
+The Dry/Wet control  allows you to mix dry input signals with wet compressed signal. You might want to do this in order to 
+preserve dynamics in the input signal that compression would have removed, while still increasing sustain.
+""" ;
+
+        mod:brand "TooB";
+        mod:label "Compressor";
+        lv2:optionalFeature lv2:hardRTCapable;
+
+        lv2:port
+        [
+                a lv2:InputPort ,
+                lv2:ControlPort ;
+
+                lv2:index 0 ;
+                lv2:symbol "trim" ;
+                lv2:name "Trim" ;
+
+                units:unit units:db ;
+                lv2:portProperty epp:notOnGUI ;
+
+                lv2:default 6.0 ;
+                lv2:minimum -30.0 ;
+                lv2:maximum 30.0 ; 
+
+                rdfs:comment "Input trim";
+        ],
+        [
+                a lv2:InputPort ,
+                lv2:ControlPort ;
+
+                lv2:index 1 ;
+                lv2:symbol "threshold" ;
+                lv2:name "Threshold";
+
+                lv2:default -30.0 ;
+                lv2:minimum -60.0 ;
+                lv2:maximum 0.0 ; 
+                units:unit units:db ;
+                rdfs:comment "Envelope threshold";
+                
+        ],  
+        [
+                a lv2:InputPort ,
+                lv2:ControlPort ;
+
+                lv2:index 2 ;
+                lv2:symbol "ratio" ;
+                lv2:name "Ratio" ;
+                lv2:portProperty epp:logarithmic;
+
+                lv2:default 10.0 ;
+                lv2:minimum 1.0 ;
+                lv2:maximum 20.0 ; 
+                rdfs:comment "Envelope ratio";
+        ],  
+        [
+                a lv2:InputPort ,
+                lv2:ControlPort ;
+
+                lv2:index 3 ;
+                lv2:symbol "attack" ;
+                lv2:name "Attack" ;
+
+                units:unit units:ms ;
+                lv2:portProperty epp:logarithmic;
+
+                lv2:default 9.0 ;
+                lv2:minimum 1.0 ;
+                lv2:maximum 20.0 ; 
+                rdfs:comment "Envelope attack time";
+        ],  
+        [
+                a lv2:InputPort ,
+                lv2:ControlPort ;
+
+                lv2:index 4 ;
+                lv2:symbol "release" ;
+                lv2:name "Release";
+
+                lv2:default 350.0 ;
+                lv2:minimum 20.000 ;
+                lv2:maximum 2000.0 ; 
+
+                units:unit units:ms ;
+                lv2:portProperty epp:logarithmic;
+
+                rdfs:comment "Envelope release time.";
+                
+        ],  
+        [
+                a lv2:OutputPort ,
+                lv2:ControlPort ;
+
+                lv2:index 5 ;
+                lv2:symbol "compressorEnvelope" ;
+                lv2:name "Envelope";
+                lv2:default 0.0 ;
+                lv2:minimum 0.0 ;
+                lv2:maximum 1.0 ;    
+        ],
+        [
+                a lv2:InputPort ,
+                lv2:ControlPort ;
+
+                lv2:index 6 ;
+                lv2:symbol "softClip" ;
+                lv2:name "SoftClip";
+                lv2:default 0.5 ;
+                lv2:minimum 0.0 ;
+                lv2:maximum 1.0 ;    
+                lv2:portProperty epp:notOnGUI ;
+                lv2:scalePoint    
+                [
+                        rdfs:label "Off" ;
+                        rdf:value 0.0
+                ];
+                rdfs:comment "How much soft clipping to apply.";
+
+        ],
+        [
+                a lv2:InputPort ,
+                lv2:ControlPort ;
+
+                lv2:index 7 ;
+                lv2:symbol "volume" ;
+                lv2:name "Volume";
+                lv2:default 0.0 ;
+                lv2:minimum -30.0 ;
+                lv2:maximum +30.0 ;    
+                units:unit units:db ;
+                rdfs:comment "Volume of the wet output";
+
+        ],
+        [
+                a lv2:InputPort ,
+                lv2:ControlPort ;
+
+                lv2:index 8 ;
+                lv2:symbol "dryWet" ;
+                lv2:name "Dry/Wet";
+
+                lv2:default 1.0 ;
+                lv2:minimum 0 ;
+                lv2:maximum 1 ; 
+                rdfs:comment "Dry/Wet mix.";
+                
+        ],  
+        [
+                a lv2:AudioPort ,
+                        lv2:InputPort ;
+                lv2:index 9;
+                lv2:symbol "inL" ;
+                lv2:name "In"
+        ],
+        [
+                a lv2:AudioPort ,
+                        lv2:OutputPort ;
+                lv2:index 10 ;
+                lv2:symbol "outL" ;
+                lv2:name "Out L"
+        ],
+        [
+                a lv2:InputPort ,
+                lv2:ControlPort ;
+
+                lv2:index 11 ;
+                lv2:symbol "version" ;
+                lv2:name "Version";
+                lv2:default 1 ;
+                lv2:minimum 1 ;
+                lv2:maximum 10 ;    
+                lv2:portProperty epp:notOnGUI ;
+        ]
+
+        .
+
+<http://two-play.com/plugins/toob-digital-compressor-ui> 
+    a  uiext:X11UI ;
+    lv2:binary <ToobAmpUI.so>;
+
+    lv2:extensionData uiext::idle ;
+    lv2:extensionData uiext:resize ;
+    lv2:extensionData uiext:idleInterface;
+    lv2:requiredFeature uiext:idleInterface ;
+    .
+
+
+
