@@ -13,6 +13,7 @@ Features:
 Bug fixes:
 - Fixed TooB Player and Toob Recorder lockups on Ubuntu 26.04.
 - Fixed various build issues on Ubuntu 26.04.
+- Restore missing calibration controls on TooB NAM.
 
 
 ## PiPedal 2.0.111-Release
