@@ -14,8 +14,8 @@ page_icon: img/Install4.jpg
 Download the most recent Debian (.deb) package for your platform:
 
 - [Raspberry Pi OS bookworm (aarch64) v2.1.112](https://github.com/rerdavies/pipedal/releases/download/v2.1.112/pipedal_2.1.112_arm64.deb)
-- [Ubuntu 24.04 through 25.04 (aarch64) v2.1.112](https://github.com/rerdavies/pipedal/releases/download/v2.1.112/pipedal_2.1.112_arm64.deb)
-- [Ubuntu 24.04 through 25.04 (amd64) v2.1.112](https://github.com/rerdavies/pipedal/releases/download/v2.1.112/pipedal_2.1.112_amd64.deb)
+- [Ubuntu 24.04 through 26.04 (aarch64) v2.1.112](https://github.com/rerdavies/pipedal/releases/download/v2.1.112/pipedal_2.1.112_arm64.deb)
+- [Ubuntu 24.04 through 26.04 (amd64) v2.1.112](https://github.com/rerdavies/pipedal/releases/download/v2.1.112/pipedal_2.1.112_amd64.deb)
 
 
 Version 2.1.112 has been tested on Raspberry Pi OS bookworm, Ubuntu 24.04 (amd64), Ubuntu 24.10 (aarch64), and Ubuntu 25.04 (aarch64). Download the appropriate package for your platform, and install using the following procedure:

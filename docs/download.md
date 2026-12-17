@@ -7,8 +7,8 @@
 
 Download the most recent Debian (.deb) package for your platform:
 - [Raspberry Pi OS bookworm (aarch64) v2.1.112 Release](https://github.com/rerdavies/pipedal/releases/download/v2.1.112/pipedal_2.1.112_arm64.deb)
-- [Ubuntu 24.x, 25.04 (aarch64) v2.1.112 Release](https://github.com/rerdavies/pipedal/releases/download/v2.1.112/pipedal_2.1.112_arm64.deb)
-- [Ubuntu 24.x, 25.04 (amd64/x86_64) v2.1.112 Release](https://github.com/rerdavies/pipedal/releases/download/v2.1.112/pipedal_2.1.112_amd64.deb)
+- [Ubuntu 24.04 or later (aarch64) v2.1.112 Release](https://github.com/rerdavies/pipedal/releases/download/v2.1.112/pipedal_2.1.112_arm64.deb)
+- [Ubuntu 24.04 or later (amd64/x86_64) v2.1.112 Release](https://github.com/rerdavies/pipedal/releases/download/v2.1.112/pipedal_2.1.112_amd64.deb)
 
 
 Install the package by running 
