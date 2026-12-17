@@ -1,14 +1,14 @@
 ## Download
 
-# Download PiPedal 2.1.112
+# Download PiPedal 2.1.113
 
 
 [Release Notes](https://rerdavies.github.io/pipedal/ReleaseNotes.html)
 
 Download the most recent Debian (.deb) package for your platform:
-- [Raspberry Pi OS bookworm (aarch64) v2.1.112 Release](https://github.com/rerdavies/pipedal/releases/download/v2.1.112/pipedal_2.1.112_arm64.deb)
-- [Ubuntu 24.04 or later (aarch64) v2.1.112 Release](https://github.com/rerdavies/pipedal/releases/download/v2.1.112/pipedal_2.1.112_arm64.deb)
-- [Ubuntu 24.04 or later (amd64/x86_64) v2.1.112 Release](https://github.com/rerdavies/pipedal/releases/download/v2.1.112/pipedal_2.1.112_amd64.deb)
+- [Raspberry Pi OS bookworm (aarch64) v2.1.113 Release](https://github.com/rerdavies/pipedal/releases/download/v2.1.113/pipedal_2.1.113_arm64.deb)
+- [Ubuntu 24.04 or later (aarch64) v2.1.113 Release](https://github.com/rerdavies/pipedal/releases/download/v2.1.113/pipedal_2.1.113_arm64.deb)
+- [Ubuntu 24.04 or later (amd64/x86_64) v2.1.113 Release](https://github.com/rerdavies/pipedal/releases/download/v2.1.113/pipedal_2.1.113_amd64.deb)
 
 
 Install the package by running 
@@ -16,7 +16,7 @@ Install the package by running
 ```
   sudo apt update
   cd ~/Downloads  
-  sudo apt install ./pipedal_2.1.112_arm64.deb  
+  sudo apt install ./pipedal_2.1.113_arm64.deb  
         # or ... _amd64.deb as appropriate for your platform
 ```
 The message about missing permissions given by `apt` is
