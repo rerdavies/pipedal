@@ -41,7 +41,7 @@
         doap:license <https://rerdavies.github.io/pipedal/LicenseToobAmp> ;
         doap:maintainer <http://two-play.com/rerdavies#me> ;
         lv2:minorVersion 0 ;
-        lv2:microVersion 87 ;
+        lv2:microVersion 88 ;
         rdfs:comment """
 TooB OTA Compressor is a digital emulation of an OTA-based compressor, very similar to an MXR Dynacomp or Ross Compressor.
 
