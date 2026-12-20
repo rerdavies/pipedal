@@ -1,5 +1,3 @@
----
----
 ## Appendix A: MIDI Implementation
 
 By default, PiPedal operates in "OMNI" mode, meaning that it will respond to MIDI messages on all channels. You can configure PiPedal to respond only to a specific MIDI channel by tapping the "Select MIDI Input..." list item found within the PiPedal Settings dialog.
