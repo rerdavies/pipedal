@@ -4,7 +4,7 @@
 
 By default, PiPedal operates in "OMNI" mode, meaning that it will respond to MIDI messages on all channels. You can configure PiPedal to respond only to a specific MIDI channel by tapping the "Select MIDI Input..." list item found within the PiPedal Settings dialog.
 
-MIDI note and control events can be used to control PiPedal, and MIDI messages can be mapped so that they affect LV2 plugin  controls.  You can access the System MIDI Bindings dialog from the PiPedal Settings dialog. The Preset MIDI Bindings dialog can be accessed via the Preset MIDI Bindings button, which is the second button from the left in the group of buttons found immediately below the pedalboard panel (the middle strip of controls).
+MIDI note and control events can be used to control PiPedal, and MIDI messages can be mapped so that they affect LV2 plugin  controls.  You can access the System MIDI Bindings dialog from the PiPedal Settings dialog. The Preset MIDI Bindings dialog can be accessed via the Preset MIDI Bindings button, which is the second button from the right in the group of buttons found immediately below the pedalboard panel (the middle strip of controls).
 
 You cannot bind a MIDI note or control change message to both a System MIDI Binding, and a Preset MIDI Binding. System MIDI Bindings take precedence over Preset MIDI Bindings, meaning that if a MIDI message is bound to a System MIDI function, it will not trigger any Preset MIDI Binding.
 
