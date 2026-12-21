@@ -1,6 +1,6 @@
 # Release Notes
 
-## PiPedal 2.1.112-Release
+## PiPedal 2.1.113-Release
 
 This release introduces two new compressor plugins, and some bug fixes for Ubuntu 26.04.
 
@@ -14,6 +14,7 @@ Bug fixes:
 - Fixed TooB Player and Toob Recorder lockups on Ubuntu 26.04.
 - Fixed various build issues on Ubuntu 26.04.
 - Restore missing calibration controls on TooB NAM.
+- Fix packaging errors for Ubuntu 26.04, Raspberry Pi OS trixie in 2.1.112 release.
 
 
 ## PiPedal 2.0.111-Release
