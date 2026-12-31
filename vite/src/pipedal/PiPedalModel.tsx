@@ -1284,6 +1284,11 @@ export class PiPedalModel //implements PiPedalModel
         // anything could have changed while we were disconnected.
         await this.loadServerState();
     }
+    // pipedald serves plain http only, so a page loaded over https has come through a
+    // reverse proxy that terminates TLS.
+    private isBehindTlsProxy(): boolean {
+        return window.location.protocol === "https:";
+    }
     private makeSocketServerUrl(hostName: string, port: number): string {
         return "ws://" + hostName + ":" + port + "/pipedal";
 
@@ -1415,14 +1420,26 @@ export class PiPedalModel //implements PiPedalModel
                 }
             }
 
-            let socket_server = this.makeSocketServerUrl(socket_server_address, socket_server_port);
-            let var_server_url = this.makeVarServerUrl("http", socket_server_address, socket_server_port);
-            this.modResourcesUrl = this.makeModResourceUrl("http", socket_server_address, socket_server_port);
+            if (this.isBehindTlsProxy()) {
+                // The server's own address and port are not reachable from an https page:
+                // the browser blocks ws:// and http:// requests as mixed content. Everything
+                // goes back through the origin the page was loaded from.
+                let origin = window.location.origin;
+                this.socketServerUrl = "wss://" + window.location.host + "/pipedal";
+                this.varServerUrl = origin + "/var/";
+                this.modResourcesUrl = origin + "/resources/";
+                this.serverUrl = origin;
+                this.t3k_redirect_url = origin;
+            } else {
+                let socket_server = this.makeSocketServerUrl(socket_server_address, socket_server_port);
+                let var_server_url = this.makeVarServerUrl("http", socket_server_address, socket_server_port);
+                this.modResourcesUrl = this.makeModResourceUrl("http", socket_server_address, socket_server_port);
 
-            this.socketServerUrl = socket_server;
-            this.varServerUrl = var_server_url;
-            this.serverUrl = this.makeServerUrl("http", socket_server_address, socket_server_port);
-            this.t3k_redirect_url = t3k_redirect_url ?? "BAD_URL:";
+                this.socketServerUrl = socket_server;
+                this.varServerUrl = var_server_url;
+                this.serverUrl = this.makeServerUrl("http", socket_server_address, socket_server_port);
+                this.t3k_redirect_url = t3k_redirect_url ?? "BAD_URL:";
+            }
             this.maxFileUploadSize = parseInt(max_upload_size);
         } catch (error: any) {
             this.setError("Can't connect to server. " + getErrorMessage(error));
