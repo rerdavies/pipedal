@@ -33,7 +33,9 @@ function Tone3000AuthComplete(props: Tone3000AuthCompleteProps) {
             if (port === "5173") { // when running debug server.
                 port = "8080";
             }
-            let postUrl = "http://" + myUrl.hostname + ":" + port + "/var/Tone3000Auth?api_key=" + encodeURIComponent(apiKey);
+            // Behind a TLS reverse proxy the page's own origin is the only way back to the server.
+            let serverUrl = myUrl.protocol === "https:" ? myUrl.origin : "http://" + myUrl.hostname + ":" + port;
+            let postUrl = serverUrl + "/var/Tone3000Auth?api_key=" + encodeURIComponent(apiKey);
             fetch(postUrl, {
                 method: "POST",
                 headers: {
